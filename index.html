@@ -1,0 +1,124 @@
+Session No.:
+Piano
+
+
+Code
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Piano Game</title>
+ <style>
+body {
+text-align: center;
+font-family: Arial, sans-serif;
+background: #f0f9ff;
+padding: 20px;
+}
+
+h1 {
+margin-bottom: 20px;
+}
+
+.piano {
+display: flex;
+justify-content: center;
+margin-top: 20px;
+}
+
+.key {
+width: 60px;
+height: 200px;
+background: white;
+border: 2px solid #333;
+border-radius: 5px;
+margin: 0 5px;
+display: flex;
+align-items: flex-end;
+justify-content: center;
+font-size: 18px;
+cursor: pointer;
+transition: background 0.2s;
+}
+
+.key.active {
+background: #ffe680;
+}
+
+#instructions {
+font-size: 18px;
+margin-top: 20px;
+}
+</style>
+
+</head>
+<body>
+<h1>Virtual Piano Game 🎹</h1>
+<div id="instructions">Press keys C, D, E, F, G, A, B on your keyboard or click them below.</div>
+<div class="piano">
+<div class="key" data-note="C">C</div>
+<div class="key" data-note="D">D</div>
+<div class="key" data-note="E">E</div>
+<div class="key" data-note="F">F</div>
+<div class="key" data-note="G">G</div>
+<div class="key" data-note="A">A</div>
+<div class="key" data-note="B">B</div>
+</div>
+  <script>
+// Note sounds - using free hosted mp3 files
+const notes = {
+'C': new Audio('https://www.soundjay.com/button/beep-01a.mp3'),
+'D': new Audio('https://www.soundjay.com/button/beep-02.mp3'),
+'E': new Audio('https://www.soundjay.com/button/beep-03.mp3'),
+'F': new Audio('https://www.soundjay.com/button/beep-04.mp3'),
+'G': new Audio('https://www.soundjay.com/button/beep-05.mp3'),
+'A': new Audio('https://www.soundjay.com/button/beep-06.mp3'),
+'B': new Audio('https://www.soundjay.com/button/beep-07.mp3')
+};
+
+const keys = document.querySelectorAll('.key');
+
+// Play sound
+function playSound(note) {
+if (notes[note]) {
+notes[note].currentTime = 0;
+notes[note].play();
+}
+}
+
+// Highlight key when pressed
+function activateKey(note) {
+const key = document.querySelector(`.key[data-note="${note}"]`);
+if (key) {
+key.classList.add('active');
+setTimeout(() => key.classList.remove('active'), 200);
+}
+}
+
+// Handle click events
+keys.forEach(key => {
+key.addEventListener('click', () => {
+const note = key.getAttribute('data-note');
+playSound(note);
+activateKey(note);
+});
+});
+
+// Handle keyboard key presses
+document.addEventListener('keydown', (event) => {
+const note = event.key.toUpperCase();
+if (notes[note]) {
+playSound(note);
+activateKey(note);
+}
+});
+</script>
+</body>
+</html>
+
+
+
+
+
